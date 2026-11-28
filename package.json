@@ -1,0 +1,12 @@
+{
+  "name": "dawnray-studios",
+  "private": true,
+  "description": "Dawnray Studios website. Static HTML, CSS and JS, no build step.",
+  "scripts": {
+    "serve": "python -m http.server 8960",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
