@@ -53,6 +53,14 @@ test("content shows without JavaScript", async ({ browser }) => {
   await expect(page.getByRole("heading", { name: "Bangle Bazaar" })).toBeVisible();
   const hidden = await page.$$eval(".reveal", (els) => els.filter((e) => getComputedStyle(e).opacity !== "1").length);
   expect(hidden).toBe(0);
+  // Cloudflare's Email Address Obfuscation once turned the address into "[email protected]" for anyone without
+  // JavaScript (29 Nov 2026). The contact email must be plain text and a plain mailto link.
+  for (const path of PAGES) {
+    await page.goto(path);
+    expect(await page.locator("body").innerText(), path).toContain("dawnraystudios@gmail.com");
+    expect(await page.content(), path).not.toMatch(/cdn-cgi\/l\/email-protection|data-cfemail|email protected/);
+  }
+  await expect(page.locator('a[href="mailto:dawnraystudios@gmail.com"]').first()).toBeAttached();
   await ctx.close();
 });
 
