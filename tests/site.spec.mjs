@@ -107,6 +107,17 @@ test("app-ads.txt, robots and sitemap are served", async ({ request }) => {
   expect(await (await request.get("/sitemap.xml")).text()).toContain("<urlset");
 });
 
+// 3 Dec 2026: this page had been copied from the 28 Sep policy, which called the analytics anonymous and said nothing
+// about iPhone. The 29 Sep policy on the old developer site was the accurate one. Keep the accurate statements here.
+test("the Bangle Bazaar privacy policy matches what the game does", async ({ page }) => {
+  await page.goto("/bangle-bazaar/privacy.html");
+  const text = await page.locator("main").innerText();
+  for (const must of ["consent service", "tracking permission", "not described as anonymous", "gameplay analytics is off by default"]) {
+    expect(text, must).toContain(must);
+  }
+  expect(text).not.toMatch(/does not identify you personally|This information stays on your phone/);
+});
+
 test("the Google Play link points at Bangle Bazaar", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("link", { name: "Get it on Google Play" }))
